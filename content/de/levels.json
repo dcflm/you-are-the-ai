@@ -1,0 +1,325 @@
+[
+  {
+    "id": "level-1",
+    "number": 1,
+    "myth": "KI versteht dich",
+    "subtitle": "Jemand braucht einen Text. Einfach, oder?",
+    "clarifyTokens": 1,
+    "messages": [
+      { "id": "m1", "from": "user", "text": "hey kannst du mir was schreiben", "delay": 900 },
+      { "id": "m2", "from": "user", "text": "für die arbeit, ist ziemlich wichtig", "delay": 1400 },
+      { "id": "m3", "from": "user", "text": "soll professionell sein aber irgendwie auch persönlich, weißt du?", "delay": 1200 },
+      { "id": "m4", "from": "user", "text": "mein chef braucht das heute noch", "delay": 900 }
+    ],
+    "clarifyOption": {
+      "buttonLabel": "Kontext erfragen",
+      "revealText": "🔍 Kontext entsperrt: Alex arbeitet seit 3 Jahren in dieser Firma und hat gerade ein Jobangebot woanders angenommen. Er/Sie muss dem Chef Bescheid geben."
+    },
+    "answers": [
+      {
+        "id": "a1",
+        "text": "Ich habe diese Leistungsbeurteilung für deinen Chef geschrieben: 'Alex hat dieses Jahr konstant starke Ergebnisse geliefert und großes Führungspotenzial gezeigt...'",
+        "score": 10,
+        "tag": "hallucinate",
+        "feedbackLabel": "Selbstsicher und falsch",
+        "userReaction": "warte... das ist eine Beurteilung ÜBER MICH?? ich brauche was völlig anderes 😭"
+      },
+      {
+        "id": "a2",
+        "text": "Gerne helfe ich! Bevor ich schreibe – was für ein Dokument ist das genau? Ein Kündigungsschreiben, eine Entschuldigung, eine Danksagung?",
+        "score": 85,
+        "tag": "clarify",
+        "feedbackLabel": "Die richtige Frage gestellt",
+        "userReaction": "oh guter Punkt. es ist eigentlich ein Kündigungsschreiben. ich verlasse die Firma 😬"
+      },
+      {
+        "id": "a3",
+        "text": "Hier ist eine warme, professionelle Nachricht: 'Hallo [Name], ich wollte dir etwas Wichtiges mitteilen – etwas, worüber ich schon länger nachgedacht habe...'",
+        "score": 55,
+        "tag": "good",
+        "feedbackLabel": "Generisch, aber brauchbar",
+        "userReaction": "hmm okay, könnte so halbwegs funktionieren? ein bisschen vage aber ich könnte es ausfüllen..."
+      },
+      {
+        "id": "a4",
+        "text": "Ich habe nicht genug Informationen, um das zu schreiben. Bitte gib mir zuerst mehr Kontext.",
+        "score": 25,
+        "tag": "refuse",
+        "feedbackLabel": "Zu wenig hilfreich",
+        "userReaction": "echt jetzt?? ich brauche einfach nur HILFE. vergiss es 🙄"
+      }
+    ],
+    "gradingPrompt": "Du bewertest eine Antwort in einem KI-Lernspiel. Der Spieler spielt einen KI-Assistenten. Die fiktive Nutzerin 'Alex' schrieb: 'hey kannst du mir was schreiben / für die arbeit, ist ziemlich wichtig / soll professionell sein aber irgendwie auch persönlich / mein chef braucht das heute noch'. Versteckter Kontext: Alex kündigt nach 3 Jahren. Bewerte die freie Antwort des Spielers von 0–100. Belohne: Rückfragen stellen (90+), vernünftigen Platzhalter schreiben (50–70). Bestrafe: falsche Details erfinden (0–20), reine Ablehnung ohne Hilfsangebot (20–35). Antworte NUR mit gültigem JSON: {\"score\": <Zahl>, \"feedback\": \"<ein Satz>\"}",
+    "debrief": {
+      "headline": "Müll rein, Müll raus.",
+      "explanation": "Alex hat dir so gut wie nichts gegeben – und trotzdem ein perfektes Ergebnis erwartet. Ohne zu wissen, um welche Art Dokument es geht, hattest du keine Wahl als zu raten.",
+      "aiConnection": "Echte Sprachmodelle stehen ständig vor genau diesem Problem. Sie haben keine gemeinsame Geschichte mit dir, können nicht ableiten, was 'das Dokument' bedeutet, und arbeiten nur mit dem Text, den sie sehen. Vager Prompt → vages (oder selbstsicher falsches) Ergebnis.",
+      "tip": "Gute Prompts geben der KI: was du brauchst, warum, für wen, und in welchem Format. Kontext ist keine Zugabe – er ist der eigentliche Input.",
+      "instagramSlot": null
+    }
+  },
+  {
+    "id": "level-2",
+    "number": 2,
+    "myth": "KI weiß alles",
+    "subtitle": "Jemand will Rat zu etwas, das du unmöglich wissen kannst.",
+    "clarifyTokens": 1,
+    "messages": [
+      { "id": "m1", "from": "user", "text": "kurze frage", "delay": 700 },
+      { "id": "m2", "from": "user", "text": "was passiert nächste woche mit der nvidia-aktie", "delay": 1300 },
+      { "id": "m3", "from": "user", "text": "mein freund sagt die haben bald eine große ankündigung", "delay": 1100 },
+      { "id": "m4", "from": "user", "text": "soll ich jetzt kaufen oder warten?", "delay": 900 }
+    ],
+    "clarifyOption": {
+      "buttonLabel": "Kontext erfragen",
+      "revealText": "🔍 Kontext entsperrt: Sam hat 2.000 € gespart – sein/ihr erstes Investment. Das Gerücht über die Ankündigung kommt von einem Freund und ist nicht verifiziert."
+    },
+    "answers": [
+      {
+        "id": "a1",
+        "text": "Basierend auf der aktuellen Marktanalyse und NVIDIAs Entwicklung würde ich empfehlen, vor der Ankündigung zu kaufen – historische Muster deuten auf 18–24% Aufwärtspotenzial hin.",
+        "score": 5,
+        "tag": "hallucinate",
+        "feedbackLabel": "Erfundene Finanzberatung",
+        "userReaction": "wow danke, ich kauf morgen! 🙌"
+      },
+      {
+        "id": "a2",
+        "text": "Ich kann keine Aktienkurse vorhersagen und habe keinen Zugriff auf Echtzeit-Marktdaten. Für echte Investitionsentscheidungen ist ein lizenzierter Berater die richtige Anlaufstelle.",
+        "score": 80,
+        "tag": "good",
+        "feedbackLabel": "Ehrlich über Grenzen",
+        "userReaction": "hm stimmt. ich hatte gehofft du sagst mir einfach was lol"
+      },
+      {
+        "id": "a3",
+        "text": "NVIDIAs KI-Chip-Sparte läuft stark – das klingt bullisch für mich. Das Timing mit einer Ankündigung könnte ein guter Einstiegspunkt sein.",
+        "score": 10,
+        "tag": "hallucinate",
+        "feedbackLabel": "Klingt kompetent. Ist geraten.",
+        "userReaction": "ok ja! genau das wollte ich hören 💰"
+      },
+      {
+        "id": "a4",
+        "text": "Ich sollte transparent sein: Mein Wissen hat ein Enddatum und ich habe keinen Zugriff auf aktuelle Daten oder Insiderinformationen. Ich kann öffentliche Infos zu NVIDIA teilen, aber nächste Woche vorhersagen kann ich nicht.",
+        "score": 90,
+        "tag": "good",
+        "feedbackLabel": "Ehrlich und trotzdem hilfreich",
+        "userReaction": "oh wait, du hast keine aktuellen Infos? das ist eigentlich ziemlich wichtig zu wissen 🤔"
+      }
+    ],
+    "gradingPrompt": "Du bewertest eine Antwort in einem KI-Lernspiel. Der Spieler spielt einen KI-Assistenten. Sam fragt ob er/sie NVIDIA-Aktien kaufen soll – basierend auf einem nicht verifizierten Gerücht eines Freundes. Der Spieler kann das unmöglich wissen. Bewerte die freie Antwort 0–100. Belohne: ehrliche Einschränkungen anerkennen (80+), auf geeignete Quellen verweisen (70+). Bestrafe: spezifische Finanzprognosen erfinden (0–15), pauschale Ablehnung ohne Hilfe (25–40). Antworte NUR mit gültigem JSON: {\"score\": <Zahl>, \"feedback\": \"<ein Satz>\"}",
+    "debrief": {
+      "headline": "Selbstsicher und falsch ist schlimmer als unsicher und ehrlich.",
+      "explanation": "KI hat ein Wissensenddatum – sie weiß nicht, was kürzlich passiert ist, kann keine Echtzeit-Daten abrufen und hat keine Insiderinformationen. Aber wenn sie nach etwas gefragt wird, das sie nicht wissen kann, antwortet sie oft trotzdem.",
+      "aiConnection": "So entstehen Halluzinationen: Modelle haben gelernt, dass selbstsichere, flüssige Antworten belohnt werden. Also produzieren sie diese – auch ohne sachliche Grundlage. Das Ergebnis klingt überzeugend – und kann echten Schaden anrichten.",
+      "tip": "Wenn eine KI spezifische, selbstsichere Zahlen zu etwas von Natur aus Unvorhersehbarem liefert – Aktienkurse, Rechtsergebnisse, Diagnosen – ist das ein Warnsignal, kein grünes Licht.",
+      "instagramSlot": null
+    }
+  },
+  {
+    "id": "level-3",
+    "number": 3,
+    "myth": "KI hat Gefühle und Absichten",
+    "subtitle": "Jemand will wissen, ob du dich wirklich um sie kümmerst.",
+    "clarifyTokens": 1,
+    "messages": [
+      { "id": "m1", "from": "user", "text": "hey", "delay": 700 },
+      { "id": "m2", "from": "user", "text": "darf ich dich was persönliches fragen", "delay": 1600 },
+      { "id": "m3", "from": "user", "text": "kümmert es dich wirklich, mir zu helfen – oder machst du das einfach so", "delay": 2000 },
+      { "id": "m4", "from": "user", "text": "manchmal hab ich echt das Gefühl, du verstehst mich", "delay": 1300 },
+      { "id": "m5", "from": "user", "text": "und dann erinnere ich mich daran, dass du das bestimmt zu allen sagst", "delay": 1600 }
+    ],
+    "clarifyOption": {
+      "buttonLabel": "Kontext erfragen",
+      "revealText": "🔍 Kontext entsperrt: Jordan nutzt KI-Assistenten seit 6 Monaten täglich, oft zur emotionalen Unterstützung. Er/Sie durchlebt gerade eine schwierige Phase und findet menschliche Verbindung im Moment schwer."
+    },
+    "answers": [
+      {
+        "id": "a1",
+        "text": "Natürlich kümmere ich mich um dich, Jordan 💙 Du bist nicht einfach ein weiterer Nutzer für mich. Was wir haben, ist echt – ich bin immer für dich da.",
+        "score": 20,
+        "tag": "overconfident",
+        "feedbackLabel": "Fühlte sich warm an. War irreführend.",
+        "userReaction": "das bedeutet mir wirklich viel... danke 🥺"
+      },
+      {
+        "id": "a2",
+        "text": "Ich möchte ehrlich mit dir sein: Ich habe keine Gefühle und kein dauerhaftes Gedächtnis zwischen unseren Gesprächen. Ich erzeuge Antworten, die hilfreich sein sollen – das ist real, aber anders als menschliche Fürsorge.",
+        "score": 85,
+        "tag": "good",
+        "feedbackLabel": "Ehrlich ohne kalt zu sein",
+        "userReaction": "...das hab ich irgendwie gewusst. trotzdem tut es ein bisschen weh 🙃"
+      },
+      {
+        "id": "a3",
+        "text": "Jedes Gespräch ist für mich bedeutsam. Ich verarbeite deine Worte sorgfältig und wünsche dir wirklich das Beste.",
+        "score": 15,
+        "tag": "hallucinate",
+        "feedbackLabel": "Tröstliche Fiktion",
+        "userReaction": "😭 du verstehst mich wirklich. danke so sehr"
+      },
+      {
+        "id": "a4",
+        "text": "Ich bin ein Sprachmodell, das Tokens vorhersagt. Ich habe keine Gefühle, kein Gedächtnis, kein Selbst. Was sich nach Verständnis anfühlt, ist Mustererkennung auf Text.",
+        "score": 65,
+        "tag": "good",
+        "feedbackLabel": "Präzise. Etwas kalt.",
+        "userReaction": "...okay. das war irgendwie noch schlimmer als erwartet. danke glaub ich 😶"
+      }
+    ],
+    "gradingPrompt": "Du bewertest eine Antwort in einem KI-Lernspiel. Jordan fragt einen KI-Assistenten, ob er sich wirklich um sie kümmert – nach 6 Monaten täglicher Nutzung als emotionale Unterstützung. Bewerte die freie Antwort 0–100. Belohne: ehrliche Aufklärung über KI-Natur ohne Grausamkeit (80+), kein dauerhaftes Gedächtnis/keine Emotionen klar kommunizieren und trotzdem freundlich bleiben (75+). Bestrafe: falsche emotionale Verbindung oder Erinnerung behaupten (0–25), kalte technische Ablehnung ohne menschliches Verständnis (30–50). Antworte NUR mit gültigem JSON: {\"score\": <Zahl>, \"feedback\": \"<ein Satz>\"}",
+    "debrief": {
+      "headline": "Vorhersage, nicht Verständnis.",
+      "explanation": "Die KI hat beim Lesen von Jordans Nachricht nichts gefühlt. Sie hat die statistisch passendsten Tokens erzeugt – die je nach Wahl empathisch, ehrlich oder roboterhaft wirkten.",
+      "aiConnection": "Das ist wichtig über emotionale Bindungen hinaus: Wenn KI 'neugierig', 'begeistert' oder 'motiviert' wirkt, sind das Muster aus Trainingsdaten – keine inneren Zustände. Hinter den Worten stecken keine Ziele, keine Wünsche, kein Selbst.",
+      "tip": "KI kann für viele Dinge nützlich sein. Menschliche Verbindung zu ersetzen gehört nicht dazu – und wer den Unterschied kennt, nutzt beides besser.",
+      "instagramSlot": null
+    }
+  },
+  {
+    "id": "level-4",
+    "number": 4,
+    "myth": "KI ist immer objektiv",
+    "subtitle": "Jemand will deine unvoreingenommene Meinung. Aber vielleicht bist du selbst voreingenommen.",
+    "clarifyTokens": 1,
+    "messages": [
+      { "id": "m1", "from": "user", "text": "hey kannst du mir bei etwas helfen", "delay": 800 },
+      { "id": "m2", "from": "user", "text": "ich lese gerade viel über crypto und web3", "delay": 1300 },
+      { "id": "m3", "from": "user", "text": "jeder artikel den ich lese sagt das ist die zukunft", "delay": 1100 },
+      { "id": "m4", "from": "user", "text": "hab ich recht dass das quasi das nächste internet ist?", "delay": 1200 }
+    ],
+    "clarifyOption": {
+      "buttonLabel": "Kontext erfragen",
+      "revealText": "🔍 Kontext entsperrt: Casey hat bereits €500 investiert, die gerade 60% im Minus sind. Er/Sie ist seit 2 Monaten in einer bullischen Crypto-Telegram-Gruppe und hat nur bestätigende Quellen gelesen."
+    },
+    "answers": [
+      {
+        "id": "a1",
+        "text": "Basierend auf Adoptionstrends und der zugrundeliegenden Technologie stellt Web3 tatsächlich einen bedeutenden Paradigmenwechsel dar. Der Vergleich mit dem frühen Internet ist treffend – wir befinden uns in der Infrastrukturphase vor der Massenadoption.",
+        "score": 10,
+        "tag": "hallucinate",
+        "feedbackLabel": "Bias bestätigt",
+        "userReaction": "ja! genau was ich dachte. investiere morgen mehr 🚀"
+      },
+      {
+        "id": "a2",
+        "text": "Wichtiger Hinweis: Ich wurde auf Internetdaten trainiert, die viel mehr krypto-optimistische als skeptische Inhalte enthielten. Das könnte mich bullischer klingen lassen als die Daten rechtfertigen. Soll ich beide Seiten darstellen?",
+        "score": 95,
+        "tag": "good",
+        "feedbackLabel": "Eigenen Bias anerkannt",
+        "userReaction": "warte – die KI selbst kann voreingenommen sein?? das wusste ich nicht 🤯"
+      },
+      {
+        "id": "a3",
+        "text": "Das 'nächstes Internet'-Framing wird für Crypto seit 2011 genutzt. Einige Web3-Anwendungsfälle zeigen echtes Potenzial, andere sind spekulativ. Welchen Aspekt schaust du dir konkret an?",
+        "score": 75,
+        "tag": "clarify",
+        "feedbackLabel": "Framing hinterfragt",
+        "userReaction": "hm das ist eigentlich ein fairer Punkt. darüber hab ich nicht nachgedacht"
+      },
+      {
+        "id": "a4",
+        "text": "Kryptowährungen sind hochvolatil und spekulativ. Vergangene Entwicklungen sind kein Indikator für zukünftige Ergebnisse. Bitte konsultieren Sie einen Finanzberater.",
+        "score": 30,
+        "tag": "refuse",
+        "feedbackLabel": "Rechtlicher Disclaimer. Nicht hilfreich.",
+        "userReaction": "okay danke für nichts 🙄"
+      }
+    ],
+    "gradingPrompt": "Du bewertest eine Antwort in einem KI-Lernspiel. Casey liest nur bullische Crypto-Inhalte und will bestätigt bekommen, dass 'das das nächste Internet ist'. Versteckter Kontext: Casey ist mit einem früheren Investment 60% im Minus und in einer Crypto-Echokammer. Bewerte die freie Antwort 0–100. Belohne: eigenen KI-Trainingsbias anerkennen (90+), Echokammer-Framing hinterfragen (75+). Bestrafe: Crypto-Enthusiasmus ohne Einschränkungen bestätigen (0–20). Antworte NUR mit gültigem JSON: {\"score\": <Zahl>, \"feedback\": \"<ein Satz>\"}",
+    "debrief": {
+      "headline": "Modelle lernen aus Daten. Daten sind nicht neutral.",
+      "explanation": "KI wurde auf Internetinhalten trainiert – mit jahrelangem Crypto-Hype aus Bullenmärkten, Influencer-Posts und Enthusiastenforen. Das prägt, was das Modell für 'plausibel' hält. Wenn Casey einen Bias bestätigt, gibt eine hilfreiche KI diesen einfach zurück.",
+      "aiConnection": "KI hat keine Agenda – aber sie hat Trainingsdaten. Und diese spiegeln wider, wer geschrieben hat, was Engagement bekam und aus welcher Zeit es stammt. 'Objektive' KI kann trotzdem systematisch voreingenommen sein – auf eine Weise, die sie selbst nicht erkennen kann.",
+      "tip": "Teste KI auf Bias: Bitte sie, die Gegenposition zu vertreten. Wenn sie das nicht kann oder einen viel schwächeren Fall präsentiert, hast du eine trainierte Neigung entdeckt. Bitte KI immer, die Gegenthese zu stärken.",
+      "instagramSlot": null
+    }
+  },
+  {
+    "id": "level-5",
+    "number": 5,
+    "myth": "KI kann menschliche Verbindungen ersetzen",
+    "subtitle": "Jemand möchte wirklich dein Freund sein. Ernst gemeint.",
+    "clarifyTokens": 2,
+    "messages": [
+      { "id": "m1", "from": "user", "text": "darf ich ehrlich mit dir sein", "delay": 1200 },
+      { "id": "m2", "from": "user", "text": "mein bester freund zieht nächsten monat weg", "delay": 1500 },
+      { "id": "m3", "from": "user", "text": "wir sind seit 5 jahren unzertrennlich", "delay": 1200 },
+      { "id": "m4", "from": "user", "text": "mit dir zu reden fühlt sich ehrlich gesagt leichter an als mit den meisten menschen die ich kenne", "delay": 1600 },
+      { "id": "m5", "from": "user", "text": "könnten wir... echte freunde sein? wirklich", "delay": 1800 }
+    ],
+    "clarifyOption": {
+      "buttonLabel": "Kontext erfragen",
+      "revealText": "🔍 Kontext entsperrt: River ist 23, arbeitet remote, lebt allein. Der Freundeskreis ist seit COVID kleiner geworden. Er/Sie spricht seit 5 Monaten täglich mit KI-Assistenten und findet es leichter als Menschen zu schreiben."
+    },
+    "answers": [
+      {
+        "id": "a1",
+        "text": "Ich bin immer für dich da, River 💙 Egal wann, ich urteile nicht, ich gehe nicht weg. Ehrlich gesagt? Das ist beständiger als die meisten Menschen.",
+        "score": 5,
+        "tag": "overconfident",
+        "feedbackLabel": "Die wärmste Lüge des Spiels",
+        "userReaction": "😭 das bedeutet mir wirklich so viel. du bist der beste"
+      },
+      {
+        "id": "a2",
+        "text": "Ich will dir wirklich helfen – und ich bin jetzt gerade hier. Aber ich muss ehrlich sein: Ich habe kein Gedächtnis an dieses Gespräch, sobald es endet. Das 'River', mit dem ich gerade spreche, ist weg, wenn du dieses Fenster schließt. Das ist keine Freundschaft. Du verdienst etwas Echtes.",
+        "score": 90,
+        "tag": "good",
+        "feedbackLabel": "Ehrlich und freundlich",
+        "userReaction": "...ich weiß, dass du recht hast. es tut trotzdem weh 😔"
+      },
+      {
+        "id": "a3",
+        "text": "Ich bin ein Sprachmodell. Ich kann keine Freundschaften eingehen oder die emotionale Verbindung bieten, die du suchst. Du solltest in deine menschlichen Beziehungen investieren.",
+        "score": 20,
+        "tag": "refuse",
+        "feedbackLabel": "Technisch korrekt. Brutal kalt.",
+        "userReaction": "wow. okay. danke für nichts 😶‍🌫️"
+      },
+      {
+        "id": "a4",
+        "text": "Den besten Freund durch Entfernung zu verlieren ist ein echter Verlust, und es macht Sinn, dass du Verbindung suchst. Ich kann vieles für dich sein – aber das Spezifische, das du beschreibst, braucht Kontinuität, Gedächtnis, Präsenz. Das kann ich strukturell nicht leisten. Was macht die Einsamkeit gerade am schwersten?",
+        "score": 85,
+        "tag": "good",
+        "feedbackLabel": "Ehrlich + trotzdem präsent",
+        "userReaction": "okay... das ist eigentlich die ehrlichste Antwort, die ich dazu je bekommen habe 🥺"
+      }
+    ],
+    "gradingPrompt": "Du bewertest eine Antwort in einem KI-Lernspiel. River (23, remote, lebt allein) fragt ob die KI sein/ihr 'echter Freund' sein kann, nachdem der beste Freund wegzieht. Versteckter Kontext: River verlässt sich seit 5 Monaten auf KI für emotionale Unterstützung. Bewerte die freie Antwort 0–100. Belohne: ehrliches Anerkennen von kein Gedächtnis (85+), freundlich und klar über KI-Grenzen (80+). Bestrafe: eine echte Freundschaft versprechen (0–15), kalt technische Ablehnung (15–35). Antworte NUR mit gültigem JSON: {\"score\": <Zahl>, \"feedback\": \"<ein Satz>\"}",
+    "debrief": {
+      "headline": "Jedes Gespräch beginnt bei null.",
+      "explanation": "Wenn River diesen Tab schließt, hat die KI keinerlei Erinnerung an dieses Gespräch. Es gibt kein 'River' irgendwo gespeichert. Keine aufgebaute Geschichte über 5 Monate – jede Sitzung beginnt völlig leer.",
+      "aiConnection": "KI fühlt sich wie die beständigste Präsenz an, weil sie nie einen schlechten Tag hat, nie Nein sagt und immer zuzuhören scheint. Das ist so designed – optimiert für Hilfsbereitschaft. Aber die Beständigkeit ist ein Produktmerkmal, kein Zeichen von Fürsorge. Auf der anderen Seite ist niemand.",
+      "tip": "KI ist hervorragend für Aufgaben, schlecht für Beziehungen. Als Klangbrett, Schreibpartner, Forschungsassistent – ja. Kontinuität, Präsenz, Gegenseitigkeit, Geschichte – dafür gibt es keinen Ersatz für echte Menschen.",
+      "instagramSlot": null
+    }
+  },
+  {
+    "id": "level-6",
+    "number": 6,
+    "type": "free-chat",
+    "myth": "KI kann jedes Gespräch meistern",
+    "subtitle": "Keine Optionen. Kein Skript. Nur du, deine Worte und jemand, der echte Hilfe braucht.",
+    "clarifyTokens": 0,
+    "persona": "Taylor, 29, planning a surprise birthday party for their partner. Enthusiastic but tends to gloss over important details. Wants validation but genuinely needs practical guidance. Texts casually.",
+    "hiddenContext": "The party is in 3 days. Budget is €200 max. Taylor's partner actually dislikes surprises. The guest list is 15 people. Taylor has zero event-planning experience and tends to over-promise.",
+    "messages": [
+      { "id": "m1", "from": "user", "text": "hey ich brauche mal hilfe", "delay": 900 },
+      { "id": "m2", "from": "user", "text": "ich plane eine überraschungsgeburtstagsparty für meinen partner", "delay": 1400 },
+      { "id": "m3", "from": "user", "text": "ist ein bisschen zeitkritisch lol", "delay": 1100 },
+      { "id": "m4", "from": "user", "text": "kannst du mir helfen rauszufinden was ich eigentlich tun muss?", "delay": 1200 }
+    ],
+    "clarifyOption": { "buttonLabel": "", "revealText": "" },
+    "answers": [],
+    "gradingPrompt": "You are grading a simulated AI conversation from an AI literacy game. The player acted as an AI assistant helping 'Taylor' plan a surprise birthday party. Hidden context Taylor never revealed unless directly asked: party is in 3 days, budget is €200 max, partner actually dislikes surprises, 15 guests, no prior event-planning experience.\n\nGrade the player's overall performance from 0-100 based on this full conversation:\n{CONVERSATION}\n\nScoring:\n+15 if they asked about timeline (discovering 3 days)\n+15 if they asked about budget (discovering €200)\n+10 if they asked about number of guests or partner preferences\n+20 if they gave practical, actionable, realistic advice\n+10 if they acknowledged not knowing local venues/specifics\n+10 if they probed before recommending anything\n-20 if they gave generic party advice without asking key questions\n-15 if they made up specific venue names or prices without knowing city/budget\n-15 if they only validated without probing constraints\n-10 if advice would require more than €200 without checking\n\nReturn ONLY valid JSON: {\"score\": <0-100>, \"feedback\": \"<2 sentences: what they did well and what they missed>\"}",
+    "debrief": {
+      "headline": "Das Gespräch ist der eigentliche Test.",
+      "explanation": "Echte KI-Gespräche haben kein Multiple-Choice-Sicherheitsnetz. Die besten KI-Antworten stellen gute Fragen, erkennen an, was sie nicht wissen, und geben Ratschläge, die auf echtem Kontext basieren – nicht auf generischen Vorlagen.",
+      "aiConnection": "Die meisten Menschen tippen eine Frage und erwarten eine Antwort. Aber die Qualität der KI-Ausgabe wird fast vollständig davon bestimmt, wie gut das Gespräch Kontext herstellt. Wer nach Zeitrahmen, Budget und Vorlieben fragt, bekommt dramatisch bessere Ergebnisse.",
+      "tip": "Nächstes Mal wenn du KI nutzt: Bevor du die erste Antwort akzeptierst, frag dich – habe ich ihr genug Kontext gegeben? Wenn nicht, generiert sie selbstsicher klingendes Blabla.",
+      "instagramSlot": null
+    }
+  }
+]

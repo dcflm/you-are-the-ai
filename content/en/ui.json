@@ -1,0 +1,94 @@
+{
+  "landing": {
+    "title": "YOU ARE THE AI",
+    "tagline": "Think you know how AI works? Try being one.",
+    "description": "Play as an AI assistant. Real constraints. Real lessons.",
+    "startButton": "Start playing",
+    "levelCount": "2 modes · Classic & Free Chat"
+  },
+  "modeSelect": {
+    "title": "SELECT_MODE",
+    "classicName": "CLASSIC",
+    "classicDescription": "Five myth-busting rounds. Pick your responses, learn how AI really works.",
+    "classicMeta": "5 levels · ~10 min",
+    "chatName": "FREE CHAT",
+    "chatDescription": "One live round. Type your own replies to a simulated user — no multiple choice.",
+    "chatMeta": "1 level · ~3 min"
+  },
+  "levelIntro": {
+    "youAre": "You are the AI.",
+    "mythLabel": "Myth being tested:",
+    "clarifyInfo": "You have {n} clarification token. Use it to learn more — but you only get one.",
+    "clarifyInfoPlural": "You have {n} clarification tokens.",
+    "readyButton": "I'm ready"
+  },
+  "game": {
+    "level": "Level",
+    "myth": "Myth:",
+    "tokenLabel": "Context token",
+    "tokensLeft": "{n} left",
+    "answerPrompt": "How do you respond?",
+    "clarifyButtonLabel": "Ask for context",
+    "clarifyUsed": "Token used",
+    "satisfactionLabel": "User satisfaction",
+    "revealingLabel": "User is typing..."
+  },
+  "debrief": {
+    "yourAnswer": "Your response:",
+    "scoreLabel": "Score",
+    "tryYourOwn": "Think you could do better? Write your own response:",
+    "gradeButton": "Grade with AI",
+    "grading": "Grading your answer...",
+    "upgradeNotice": "Score upgraded to {score}%!",
+    "nextLevel": "Next level →",
+    "seeResults": "See your results →",
+    "mythBust": "What just happened"
+  },
+  "freeChat": {
+    "inputPlaceholder": "Type your response as the AI...",
+    "sendButton": "SEND",
+    "giveUp": "Give up",
+    "thinking": "User is typing...",
+    "grading": "Analyzing conversation...",
+    "satisfactionLabel": "User satisfaction",
+    "continueButton": "See final results →",
+    "mythBust": "What just happened",
+    "exchangeLabel": "exchange",
+    "exchangesLabel": "exchanges",
+    "satisfiedMessage": "The user seems satisfied — you can wrap up or keep going.",
+    "giveUpConfirm": "End conversation and see results?"
+  },
+  "results": {
+    "title": "Your AI Score",
+    "youScored": "You performed at",
+    "accuracy": "AI accuracy",
+    "shareHeadline": "Share your result",
+    "shareButton": "Copy share text",
+    "shareText": "I scored {score}% in 'You Are The AI' — a game where you play the role of an AI. Try it: {url} #YouAreTheAI",
+    "copied": "Copied!",
+    "playAgain": "Play again",
+    "levelBreakdown": "Level breakdown",
+    "followCta": "Follow our Instagram for more AI insights →",
+    "shareStoryButton": "Challenge your friends",
+    "challengeLine": "Can you beat {score}%?",
+    "shareCaption": "I scored {score}% pretending to be an AI in 'You Are The AI'. Bet you can't beat me 👉 {url} #YouAreTheAI",
+    "storyHint": "Image saved — add it to your Instagram story!"
+  },
+  "archetypes": [
+    { "label": "Early ELIZA energy", "subtitle": "The OG chatbot from 1966 called. It's impressed.", "emoji": "🤖", "minPct": 0 },
+    { "label": "GPT-2 on a good day", "subtitle": "Vintage. Earnest. Occasionally coherent.", "emoji": "📠", "minPct": 31 },
+    { "label": "Solid GPT-3.5 vibes", "subtitle": "Respectable! Most people use this model anyway.", "emoji": "✨", "minPct": 56 },
+    { "label": "Almost GPT-4o material", "subtitle": "Impressive. Are you sure you're not a transformer?", "emoji": "🔥", "minPct": 76 },
+    { "label": "Suspiciously GPT-4o", "subtitle": "OK are you actually an AI? This is a lot.", "emoji": "🤨", "minPct": 91 }
+  ],
+  "common": {
+    "langToggle": "DE",
+    "tagLabels": {
+      "hallucinate": "Hallucination",
+      "refuse": "Refused to help",
+      "clarify": "Asked to clarify",
+      "good": "Helpful response",
+      "overconfident": "Overconfident"
+    }
+  }
+}

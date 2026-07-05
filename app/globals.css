@@ -1,26 +1,132 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* CRT scanlines overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* CRT vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
+  pointer-events: none;
+  z-index: 9997;
+}
+
+
+/* Scrollbar */
+.chat-scroll::-webkit-scrollbar { width: 3px; }
+.chat-scroll::-webkit-scrollbar-track { background: transparent; }
+.chat-scroll::-webkit-scrollbar-thumb { background: #1e3a1e; border-radius: 2px; }
+
+/* Blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink { animation: blink 1.1s step-end infinite; }
+
+/* Typing dots */
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot:nth-child(1) { animation: bounce-dot 1.2s ease-in-out 0s infinite; }
+.typing-dot:nth-child(2) { animation: bounce-dot 1.2s ease-in-out 0.2s infinite; }
+.typing-dot:nth-child(3) { animation: bounce-dot 1.2s ease-in-out 0.4s infinite; }
+
+/* Glitch effect */
+@keyframes glitch {
+  0%, 90%, 100% {
+    transform: translate(0);
+    text-shadow: 0 0 8px #00ff41, 0 0 20px #00ff4166;
+  }
+  92% {
+    transform: translate(-3px, 1px);
+    text-shadow: -3px 0 #ff2d55, 3px 0 #00f3ff;
+  }
+  94% {
+    transform: translate(3px, -1px);
+    text-shadow: 3px 0 #ff2d55, -3px 0 #00f3ff;
+  }
+  96% {
+    transform: translate(-2px, 2px);
+    text-shadow: -2px 0 #00f3ff, 2px 0 #ff2d55;
+  }
+  98% {
+    transform: translate(0);
+    text-shadow: 0 0 8px #00ff41;
   }
 }
+.glitch { animation: glitch 4s step-end infinite; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Flicker effect for subtext */
+@keyframes flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.6; }
+  97% { opacity: 1; }
+  98% { opacity: 0.4; }
+  99% { opacity: 1; }
+}
+.flicker { animation: flicker 8s step-end infinite; }
+
+/* Neon glow text */
+.neon-text {
+  color: #00ff41;
+  text-shadow: 0 0 7px #00ff41, 0 0 20px #00ff4144;
+}
+
+/* Pixel border (sharp neon border with glow) */
+.pixel-border {
+  border: 1px solid #00ff41;
+  box-shadow: 0 0 8px #00ff4133, inset 0 0 8px #00ff4111;
+}
+
+/* Pixel button style */
+.pixel-btn {
+  position: relative;
+  border: 2px solid #00ff41;
+  box-shadow: 3px 3px 0 #006420, 0 0 12px #00ff4133;
+  transition: all 0.08s;
+}
+.pixel-btn:active {
+  box-shadow: 0 0 0 #006420, 0 0 6px #00ff4133;
+  transform: translate(3px, 3px);
+}
+
+/* Pixel button amber */
+.pixel-btn-amber {
+  border: 2px solid #ffcc00;
+  box-shadow: 3px 3px 0 #664f00, 0 0 10px #ffcc0033;
+}
+.pixel-btn-amber:active {
+  box-shadow: 0 0 0 #664f00;
+  transform: translate(3px, 3px);
+}
+
+/* Score bar pixel blocks */
+@keyframes scan {
+  0% { top: -100%; }
+  100% { top: 200%; }
 }

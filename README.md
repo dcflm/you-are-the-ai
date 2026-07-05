@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# You Are The AI
 
-## Getting Started
+An interactive AI-literacy browser game: you play the role of an AI assistant and
+learn — from the inside — how it actually works and where the common myths break.
+Built for a university *Tool Building* module, as the companion to a
+"Will AI take our jobs?" street-interview series.
 
-First, run the development server:
+- **Landing page** (`/`) — a scrolling, terminal/matrix-styled intro.
+- **Game** (`/play`) — two modes:
+  - **Classic** — 5 myth-busting rounds, multiple choice, with a live "user
+    satisfaction" meter and an end-of-run archetype ranking (ELIZA → GPT-4o).
+  - **Free Chat** — one live round where you type your own replies to an
+    AI-simulated user, then get graded on the whole conversation.
+- **Share** — the results screen generates a 9:16 image to challenge friends.
+- Fully **bilingual** (English / German).
+
+## Tech stack
+
+Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Motion.
+AI features call the free **Hugging Face Inference Providers** router
+(OpenAI-compatible) — no paid API required.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then paste a Hugging Face token (see below)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The game is playable without a token — the simulated-user chat and the AI
+grading simply fall back to neutral canned responses until a token is set.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable                   | Required        | Purpose |
+|----------------------------|-----------------|---------|
+| `HF_TOKEN`                 | for AI features | Hugging Face fine-grained token with the *"Make calls to Inference Providers"* permission ([create one](https://huggingface.co/settings/tokens)). Free tier. |
+| `HF_MODEL`                 | optional        | Model override (default `Qwen/Qwen2.5-7B-Instruct:cheapest`). |
+| `NEXT_PUBLIC_IG_CLIP_URL`  | optional        | Point the Instagram button at a real profile/clip. |
 
-## Learn More
+## Build & deploy
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start           # serves the production build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Deploys as a standard Next.js app. On **Vercel**: import the repo and add the
+`HF_TOKEN` environment variable — no other config needed. Any Node host works
+with `npm run build && npm start`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `public/street-interviews.mp4` is a QuickTime-container clip; it plays in
+  Safari/Chrome. If a target browser won't play it, re-export it as H.264 MP4.
+- Secrets live only in `.env.local`, which is git-ignored — never commit tokens.

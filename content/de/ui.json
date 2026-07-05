@@ -1,0 +1,94 @@
+{
+  "landing": {
+    "title": "DU BIST DIE KI",
+    "tagline": "Glaubst du, du weißt wie KI funktioniert? Dann sei eine.",
+    "description": "Spiele als KI-Assistent. Echte Einschränkungen. Echte Lektionen.",
+    "startButton": "Spiel starten",
+    "levelCount": "2 Modi · Klassik & Free Chat"
+  },
+  "modeSelect": {
+    "title": "MODUS_WÄHLEN",
+    "classicName": "KLASSIK",
+    "classicDescription": "Fünf Runden Mythen-Check. Wähle deine Antworten und lerne, wie KI wirklich funktioniert.",
+    "classicMeta": "5 Level · ~10 Min",
+    "chatName": "FREE CHAT",
+    "chatDescription": "Eine Live-Runde. Schreib deine eigenen Antworten an einen simulierten Nutzer – ohne Multiple Choice.",
+    "chatMeta": "1 Level · ~3 Min"
+  },
+  "levelIntro": {
+    "youAre": "Du bist die KI.",
+    "mythLabel": "Getesteter Mythos:",
+    "clarifyInfo": "Du hast {n} Kontext-Token. Nutze ihn, um mehr zu erfahren – aber du bekommst nur einen.",
+    "clarifyInfoPlural": "Du hast {n} Kontext-Token.",
+    "readyButton": "Ich bin bereit"
+  },
+  "game": {
+    "level": "Level",
+    "myth": "Mythos:",
+    "tokenLabel": "Kontext-Token",
+    "tokensLeft": "Noch {n}",
+    "answerPrompt": "Wie antwortest du?",
+    "clarifyButtonLabel": "Kontext erfragen",
+    "clarifyUsed": "Token verwendet",
+    "satisfactionLabel": "Nutzerzufriedenheit",
+    "revealingLabel": "Nutzer tippt..."
+  },
+  "debrief": {
+    "yourAnswer": "Deine Antwort:",
+    "scoreLabel": "Punkte",
+    "tryYourOwn": "Denkst du, du kannst es besser machen? Schreib deine eigene Antwort:",
+    "gradeButton": "Mit KI bewerten",
+    "grading": "Deine Antwort wird bewertet...",
+    "upgradeNotice": "Score verbessert auf {score}%!",
+    "nextLevel": "Nächstes Level →",
+    "seeResults": "Ergebnisse ansehen →",
+    "mythBust": "Was gerade passiert ist"
+  },
+  "freeChat": {
+    "inputPlaceholder": "Antworte als die KI...",
+    "sendButton": "SENDEN",
+    "giveUp": "Aufgeben",
+    "thinking": "Nutzer tippt...",
+    "grading": "Gespräch wird analysiert...",
+    "satisfactionLabel": "Nutzerzufriedenheit",
+    "continueButton": "Endergebnisse ansehen →",
+    "mythBust": "Was gerade passiert ist",
+    "exchangeLabel": "Austausch",
+    "exchangesLabel": "Austausche",
+    "satisfiedMessage": "Der Nutzer scheint zufrieden – du kannst abschließen oder weitermachen.",
+    "giveUpConfirm": "Gespräch beenden und Ergebnisse sehen?"
+  },
+  "results": {
+    "title": "Dein KI-Score",
+    "youScored": "Du hast erreicht",
+    "accuracy": "KI-Genauigkeit",
+    "shareHeadline": "Teile dein Ergebnis",
+    "shareButton": "Text kopieren",
+    "shareText": "Ich habe {score}% in 'Du bist die KI' erreicht – einem Spiel, in dem man eine KI spielt. Probier's aus: {url} #DuBistDieKI",
+    "copied": "Kopiert!",
+    "playAgain": "Nochmal spielen",
+    "levelBreakdown": "Auswertung",
+    "followCta": "Folge unserem Instagram für mehr KI-Einblicke →",
+    "shareStoryButton": "Fordere deine Freunde heraus",
+    "challengeLine": "Schaffst du mehr als {score}%?",
+    "shareCaption": "Ich habe {score}% erreicht, als ich eine KI gespielt habe bei 'Du bist die KI'. Wetten, du schaffst nicht mehr? 👉 {url} #DuBistDieKI",
+    "storyHint": "Bild gespeichert — füge es zu deiner Story hinzu!"
+  },
+  "archetypes": [
+    { "label": "ELIZA-Energie (1966)", "subtitle": "Der Original-Chatbot von 1966 ist beeindruckt.", "emoji": "🤖", "minPct": 0 },
+    { "label": "GPT-2 an einem guten Tag", "subtitle": "Vintage. Aufrichtig. Gelegentlich kohärent.", "emoji": "📠", "minPct": 31 },
+    { "label": "Solide GPT-3.5-Vibes", "subtitle": "Respektabel! Die meisten nutzen dieses Modell sowieso.", "emoji": "✨", "minPct": 56 },
+    { "label": "Fast GPT-4o-Material", "subtitle": "Beeindruckend. Bist du sicher, dass du kein Transformer bist?", "emoji": "🔥", "minPct": 76 },
+    { "label": "Verdächtig GPT-4o", "subtitle": "Moment – bist du vielleicht selbst eine KI?", "emoji": "🤨", "minPct": 91 }
+  ],
+  "common": {
+    "langToggle": "EN",
+    "tagLabels": {
+      "hallucinate": "Halluzination",
+      "refuse": "Hilfe verweigert",
+      "clarify": "Rückfrage gestellt",
+      "good": "Hilfreiche Antwort",
+      "overconfident": "Zu selbstsicher"
+    }
+  }
+}
